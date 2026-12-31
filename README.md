@@ -2,11 +2,29 @@
 
 **Turn any piano recording, sheet music PDF, photo, or link into clean, playable piano sheet music, 100% free and private on your computer.**
 
-Built by [Liminality](https://github.com/LiminalityHub) for **Maestro** (and works great with MuseScore, ForeScore, or printing).
+Built by [Liminality](https://liminalityhub.com) for **[Maestro](https://maestro.liminalityhub.com)** (and works great with MuseScore, forScore, or printing).
+
+**[Open Maestro](https://maestro.liminalityhub.com)** · **[Import a Score in Maestro](https://maestro.liminalityhub.com/songs)** · **[Liminality](https://liminalityhub.com)**
+
+<p align="center">
+  <img src="assets/maestro-practice-preview.png" alt="Public-domain J.S. Bach MusicXML score open in Maestro Practice Studio with dynamics, fingerings, Edit score, and practice controls" width="680" />
+</p>
 
 - **100% Local & Private**: Runs directly on your Mac, Windows, or Linux computer. Your files never get uploaded to a server.
 - **No Subscriptions or API Keys**: Uses free, open-source music tools behind the scenes.
 - **Musical Results, Not Messy Robots**: Splits Right Hand and Left Hand cleanly, groups notes into readable beats, and adds dynamics (`pp` to `ff`), tempo, and pedal marks so the score is genuinely playable.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Your Source\n(Audio, Link, PDF, Photo, MIDI)"] --> B["Maestro Score Studio\n(100% Local AI Skill)"]
+    B --> C["Engraving Quality Gate\n(Grand Staff, Beaming, Dynamics)"]
+    C --> D["Your Output\n(.mxl, .pdf, .mscz, .mid, .mp3)"]
+    D --> E["Practice in Maestro\n(Sheet, Roll, Wait Mode, 3D Hands)"]
+```
 
 ---
 
@@ -57,13 +75,15 @@ Once installed, just talk to your AI assistant naturally. Here are examples you 
 - *"Clean up this `.mid` file so the left and right hands make sense and export it as `.mxl` and `.pdf`."*
 - *"Convert this `.mxl` score into `.mscz` and `.mp3` so I can listen to it."*
 
+Then open **[Maestro](https://maestro.liminalityhub.com/songs)**, click **Import Score**, and drop your `.mxl` file to practice with sheet music, Piano Roll, Wait Mode, 3D Hands, and live MIDI feedback.
+
 ---
 
 ## Good to Know
 
 - **First run takes 1 to 2 minutes**: The very first time you transcribe audio, the skill automatically creates its own private workspace on your computer and downloads the open-source piano transcription model. Every run after that is fast (and uses Apple Silicon GPU acceleration automatically on M1/M2/M3/M4 Macs).
 - **Nothing clutters your system**: All Python packages stay isolated inside `~/.cache/maestro-score-studio/venv`.
-- **Import directly into Maestro**: Drop any generated `.mxl` file into Maestro's **Import Score** button to get instant sheet music, Piano Roll, Wait Mode, and live MIDI feedback.
+- **Edit directly in Maestro**: If you want to tweak a hand assignment, fix a wrong note, or delete an extra note after importing, click **Edit score** right inside [Maestro](https://maestro.liminalityhub.com).
 
 ---
 
@@ -112,4 +132,4 @@ You are responsible for ensuring you have the right to transcribe, convert, or s
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details. Third-party local tools invoked at runtime (such as MuseScore, FFmpeg, Transkun, `music21`, and `yt-dlp`) remain under their own respective licenses.
+MIT License. See [LICENSE](LICENSE) for details. Third-party local tools invoked at runtime (such as MuseScore, FFmpeg, Transkun, `music21`, and `yt-dlp`) remain subject to their own respective licenses.
