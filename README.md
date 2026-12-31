@@ -7,7 +7,9 @@ Built by [Liminality](https://liminalityhub.com) for **[Maestro](https://maestro
 **[Open Maestro](https://maestro.liminalityhub.com)** · **[Import a Score in Maestro](https://maestro.liminalityhub.com/songs)** · **[Liminality](https://liminalityhub.com)**
 
 <p align="center">
-  <img src="assets/maestro-practice-preview.png" alt="Public-domain J.S. Bach MusicXML score open in Maestro Practice Studio with dynamics, fingerings, Edit score, and practice controls" width="680" />
+  <a href="https://maestro.liminalityhub.com">
+    <img src="assets/maestro-practice-preview.png" alt="Public-domain J.S. Bach MusicXML score open in Maestro Practice Studio with dynamics, fingerings, Edit score, and practice controls" width="100%" />
+  </a>
 </p>
 
 - **100% Local & Private**: Runs directly on your Mac, Windows, or Linux computer. Your files never get uploaded to a server.
