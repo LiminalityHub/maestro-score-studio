@@ -1,57 +1,115 @@
 # Maestro Score Studio
 
-An agent-agnostic, cross-platform (macOS, Windows, Linux) AI Agent Skill for converting local audio, recordings, sheet-music PDFs/photos, MIDI, and MusicXML into clean, Maestro-ready piano scores (`.mxl`, `.musicxml`, `.mid`, `.pdf`, `.mscz`, `.mp3`, `.wav`) using **100% local open-source tools**, with zero API keys and zero backend servers.
+**Turn any piano recording, sheet music PDF, photo, or link into clean, playable piano sheet music, 100% free and private on your computer.**
 
-Built by [Liminality](https://github.com/LiminalityHub) for [Maestro](https://github.com/LiminalityHub).
+Built by [Liminality](https://github.com/LiminalityHub) for **Maestro** (and works great with MuseScore, ForeScore, or printing).
 
-## Features
+- **100% Local & Private**: Runs directly on your Mac, Windows, or Linux computer. Your files never get uploaded to a server.
+- **No Subscriptions or API Keys**: Uses free, open-source music tools behind the scenes.
+- **Musical Results, Not Messy Robots**: Splits Right Hand and Left Hand cleanly, groups notes into readable beats, and adds dynamics (`pp` to `ff`), tempo, and pedal marks so the score is genuinely playable.
 
-- **Any-to-Any Score Conversion**: Accepts local audio (`.mp3`, `.wav`, `.m4a`, `.flac`, `.ogg`), video (`.mp4`, `.mov`), audio/video URLs, sheet-music PDFs and photos (`.pdf`, `.png`, `.jpg`), MIDI (`.mid`), MusicXML (`.mxl`, `.musicxml`), and MuseScore (`.mscz`).
-- **Idiomatic Piano Engraving**: Quantizes raw performances onto clean musical grids, groups beams properly, splits Right Hand / Left Hand ergonomically, eliminates impossible chord spans and double-dotted clutter, and preserves rubato phrasing via beat anchors.
-- **Mandatory Colori & Agogica**: Adds expressive dynamics (`pp` through `ff`, hairpins), articulation, tempo markings (`<sound tempo="..."/>`), and pedal lines so scores look and sound musical in Maestro and MuseScore.
-- **Strict Visual & Structural Quality Gate**: Renders every output page via MuseScore 4 and enforces objective readability metrics (`0` double-dotted notes, `0` impossible chords, `<= 25%` unbeamed sub-beat ratio, grand staff integrity) before shipping.
-- **Multi-Format Export**: Exports to `.mxl`, `.musicxml`, `.mid`, `.pdf`, `.mscz`, `.mp3`, and `.wav`.
+---
 
-## Installation
+## What Can It Convert?
 
-Install with the Agent Skills CLI (works with Antigravity, Claude Code, Codex, Cursor, and other `SKILL.md`-compatible agents):
+| What You Give It | What You Can Get Back |
+| :--- | :--- |
+| **Piano recording** (`.mp3`, `.wav`, `.m4a`, voice memo) | **Maestro Practice Score** (`.mxl` / `.musicxml`) |
+| **YouTube or audio/video link** | **Printable Sheet Music** (`.pdf`) |
+| **PDF or photos of printed sheet music** (`.pdf`, `.png`, `.jpg`) | **MuseScore Project** (`.mscz`) |
+| **MIDI file** (`.mid`) | **MIDI File** (`.mid`) |
+| **Existing MusicXML or MuseScore file** | **Practice Audio** (`.mp3` / `.wav`) |
+
+---
+
+## Quick Start (3 Easy Steps)
+
+This tool is an **AI Assistant Skill**. You do not need to write code: once you add it to your AI assistant (such as Antigravity, Claude Code, Cursor, or Codex), you just drop a file or paste a link and ask in plain English (or Italian, or any language).
+
+### Step 1: Install the 2 Free Helper Apps (One Time Only)
+
+1. **[MuseScore 4](https://musescore.org/en/download)** (free) so the skill can render crisp sheet music pages and export PDFs.
+2. **FFmpeg** (free audio helper):
+   - **Mac**: Open Terminal and paste `brew install ffmpeg`
+   - **Windows**: Open PowerShell and paste `winget install Gyan.FFmpeg`
+   - **Linux**: Run `sudo apt install ffmpeg`
+
+*(You also need [Python 3.11+](https://www.python.org/downloads/) installed, which most Macs and AI coding tools already have.)*
+
+### Step 2: Add the Skill to Your AI Assistant
+
+Paste this command in your terminal:
 
 ```bash
 npx skills add LiminalityHub/maestro-score-studio
 ```
 
-Or clone directly into your agent's skills directory:
+Or simply open your AI assistant and tell it:
+
+> *"Install the skill from https://github.com/LiminalityHub/maestro-score-studio"*
+
+### Step 3: Drop a File or Link and Ask!
+
+Once installed, just talk to your AI assistant naturally. Here are examples you can copy and paste:
+
+- *"Convert these 4 photos of my sheet music into a Maestro `.mxl` file with dynamics and pedal markings."*
+- *"Turn this piano recording (`recording.m4a`) into a clean `.mxl` for Maestro and a printable `.pdf`."*
+- *"Clean up this `.mid` file so the left and right hands make sense and export it as `.mxl` and `.pdf`."*
+- *"Convert this `.mxl` score into `.mscz` and `.mp3` so I can listen to it."*
+
+---
+
+## Good to Know
+
+- **First run takes 1 to 2 minutes**: The very first time you transcribe audio, the skill automatically creates its own private workspace on your computer and downloads the open-source piano transcription model. Every run after that is fast (and uses Apple Silicon GPU acceleration automatically on M1/M2/M3/M4 Macs).
+- **Nothing clutters your system**: All Python packages stay isolated inside `~/.cache/maestro-score-studio/venv`.
+- **Import directly into Maestro**: Drop any generated `.mxl` file into Maestro's **Import Score** button to get instant sheet music, Piano Roll, Wait Mode, and live MIDI feedback.
+
+---
+
+<details>
+<summary><strong>For Developers & Power Users</strong></summary>
+
+### Manual Clone
 
 ```bash
 git clone https://github.com/LiminalityHub/maestro-score-studio.git ~/.agents/skills/maestro-score-studio
 ```
 
-## Local Prerequisites
-
-The skill bootstraps its own isolated Python virtual environment in `~/.cache/maestro-score-studio/venv` (Python 3.11, PyTorch, Transkun, `music21`, `pypdfium2`, `mido`, `yt-dlp`). You only need:
-
-- **Python 3.11+** (or `uv`)
-- **FFmpeg** (`brew install ffmpeg` on macOS, `winget install Gyan.FFmpeg` on Windows, `apt install ffmpeg` on Linux)
-- **MuseScore 4** (for PDF/PNG rendering, quality-gate verification, and `.mscz`/`.pdf`/`.mp3`/`.wav` export)
-
-Bootstrap the local environment once:
+### Bootstrap the Isolated Environment Manually
 
 ```bash
 python3 scripts/setup_env.py
 ```
 
-## Running Tests
+Add `--with-demucs` if you also want stem separation for mixed (non-solo) recordings.
+
+### Run the Built-In Pipeline Test
 
 ```bash
 ~/.cache/maestro-score-studio/venv/bin/pytest tests/test_pipeline.py -v
 ```
 
+### Engraving Quality Gate
+
+Every score passes `scripts/render_and_verify.py` before export:
+- Grand staff integrity (Treble + Bass)
+- Tempo (`<sound tempo="..."/>`) and dynamics present
+- `0` double-dotted or triple-dotted rhythmic clutter
+- `0` physically impossible single-hand chord spans (`> 14` semitones)
+- `<= 25%` unbeamed 8th/16th notes
+- Visual PNG page check rendered via MuseScore 4
+
+</details>
+
+---
+
 ## Copyright & Responsible Use
 
 Maestro Score Studio runs **100% locally** on your own machine. It does not host, stream, or redistribute any audio, video, or sheet music, and it collects zero telemetry.
 
-You are solely responsible for ensuring that you have the legal right to transcribe, convert, or study any recording, URL, PDF, or score you provide (for example, your own recordings, public-domain works, Creative Commons material, or legally permitted personal practice copies).
+You are responsible for ensuring you have the right to transcribe, convert, or study any recording, URL, PDF, or score you provide (for example, your own recordings, public-domain pieces, Creative Commons material, or personal study copies permitted by law).
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details. Third-party local tools invoked at runtime (such as MuseScore, FFmpeg, Transkun, `music21`, and `yt-dlp`) remain subject to their own respective licenses.
+MIT License. See [LICENSE](LICENSE) for details. Third-party local tools invoked at runtime (such as MuseScore, FFmpeg, Transkun, `music21`, and `yt-dlp`) remain under their own respective licenses.
