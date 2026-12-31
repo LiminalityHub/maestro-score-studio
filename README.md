@@ -8,7 +8,7 @@ Built by [Liminality](https://liminalityhub.com) for **[Maestro](https://maestro
 
 <p align="center">
   <a href="https://maestro.liminalityhub.com">
-    <img src="assets/maestro-practice-preview.png" alt="Public-domain J.S. Bach MusicXML score open in Maestro Practice Studio with dynamics, fingerings, Edit score, and practice controls" width="100%" />
+    <img src="assets/maestro-desktop-preview.png" alt="Public-domain J.S. Bach MusicXML score open in Maestro Practice Studio with dynamics, fingerings, Edit score, and practice controls" width="100%" />
   </a>
 </p>
 
